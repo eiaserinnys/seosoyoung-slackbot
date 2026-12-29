@@ -174,8 +174,8 @@ src/seosoyoung/
 
 ```bash
 # Clone the repository
-git clone https://github.com/eiaserinnys/seosoyoung.git
-cd seosoyoung
+git clone https://github.com/eiaserinnys/seosoyoung-slackbot.git
+cd seosoyoung-slackbot
 
 # Create virtual environment
 python -m venv .venv
