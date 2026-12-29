@@ -354,10 +354,7 @@ slack_bolt = ModuleType("slack_bolt")
 slack_app = MagicMock()
 slack_app.event = MagicMock(return_value=lambda function: function)
 slack_bolt.App = MagicMock(return_value=slack_app)
-socket_mode = ModuleType("slack_bolt.adapter.socket_mode")
-socket_mode.SocketModeHandler = MagicMock()
 sys.modules["slack_bolt"] = slack_bolt
-sys.modules["slack_bolt.adapter.socket_mode"] = socket_mode
 
 from seosoyoung.slackbot import main as runtime
 from seosoyoung.slackbot.shutdown import ShutdownDispatcher
@@ -374,7 +371,8 @@ runtime.init_plugin_backends = MagicMock()
 runtime._load_plugins = MagicMock()
 runtime._dispatch_plugin_startup = MagicMock()
 runtime.notify_startup = MagicMock()
-handler = runtime.SocketModeHandler.return_value
+runtime.create_socket_mode_handler = MagicMock()
+handler = runtime.create_socket_mode_handler.return_value
 import logging
 records = []
 class _Capture(logging.Handler):
@@ -388,7 +386,7 @@ assert len(summary) == 1, records
 assert records.index(summary[0]) < records.index("handler.start")
 runtime._dispatch_plugin_startup.assert_called_once_with()
 runtime.notify_startup.assert_called_once_with()
-runtime.SocketModeHandler.assert_called_once_with(runtime.app, runtime.Config.slack.app_token)
+runtime.create_socket_mode_handler.assert_called_once_with(runtime.app, runtime.Config.slack.app_token)
 handler.start.assert_called_once_with()
 handler.connect.assert_not_called()
 
