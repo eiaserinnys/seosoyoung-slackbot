@@ -8,7 +8,7 @@ import signal
 from collections.abc import Callable
 
 from slack_bolt import App
-from slack_bolt.adapter.socket_mode import SocketModeHandler
+from seosoyoung.core.socket_mode import create_socket_mode_handler
 
 from seosoyoung.slackbot.config import Config
 from seosoyoung.slackbot.logging_config import setup_logging
@@ -405,5 +405,5 @@ def main(
     _dispatch_plugin_startup()  # on_startup hooks (trello watcher, channel observer, etc.)
     _log_plugin_startup_summary()
     notify_startup()
-    handler = SocketModeHandler(app, Config.slack.app_token)
+    handler = create_socket_mode_handler(app, Config.slack.app_token)
     handler.start()

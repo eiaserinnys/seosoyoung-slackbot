@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Optional
 
 from slack_bolt import App
-from slack_bolt.adapter.socket_mode import SocketModeHandler
+from seosoyoung.core.socket_mode import create_socket_mode_handler
 
 from seosoyoung.rescue.config import RescueConfig
 from seosoyoung.rescue.engine_adapter import create_runner, interrupt, compact_session_sync
@@ -640,7 +640,7 @@ def main():
     def _message(event, say, client):
         bot.handle_message(event, say, client)
 
-    handler = SocketModeHandler(slack_app, RescueConfig.SLACK_APP_TOKEN)
+    handler = create_socket_mode_handler(slack_app, RescueConfig.SLACK_APP_TOKEN)
     handler.start()
 
 
