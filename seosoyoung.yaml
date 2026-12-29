@@ -8,7 +8,7 @@
 # 부트스트랩:
 #   irm https://raw.githubusercontent.com/eiaserinnys/Haniel/main/install-haniel.ps1 | iex
 #   → 설정 파일 URL 입력 시:
-#     https://raw.githubusercontent.com/eiaserinnys/seosoyoung/main/seosoyoung.yaml
+#     https://raw.githubusercontent.com/eiaserinnys/seosoyoung-slackbot/main/seosoyoung.yaml
 #
 # 디렉토리 구조 (설치 후):
 #   {root}/                              config_dir (.services/seosoyoung/)
@@ -31,7 +31,7 @@ poll_interval: 60
 # ============================================================
 repos:
   seosoyoung:
-    url: https://github.com/eiaserinnys/seosoyoung.git
+    url: https://github.com/eiaserinnys/seosoyoung-slackbot.git
     branch: main
     path: ./seosoyoung_runtime
 

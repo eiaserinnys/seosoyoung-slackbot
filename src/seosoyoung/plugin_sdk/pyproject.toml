@@ -26,8 +26,8 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/eiaserinnys/seosoyoung"
-Repository = "https://github.com/eiaserinnys/seosoyoung.git"
+Homepage = "https://github.com/eiaserinnys/seosoyoung-slackbot"
+Repository = "https://github.com/eiaserinnys/seosoyoung-slackbot.git"
 
 [tool.setuptools.packages.find]
 where = ["../../.."]

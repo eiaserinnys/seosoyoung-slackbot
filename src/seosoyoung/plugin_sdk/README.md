@@ -35,14 +35,14 @@ class MyPlugin(Plugin):
 For plugin development:
 
 ```bash
-pip install git+https://github.com/eiaserinnys/seosoyoung.git#subdirectory=src/seosoyoung/plugin_sdk
+pip install git+https://github.com/eiaserinnys/seosoyoung-slackbot.git#subdirectory=src/seosoyoung/plugin_sdk
 ```
 
 Or in pyproject.toml:
 
 ```toml
 dependencies = [
-    "seosoyoung-plugin-sdk @ git+https://github.com/eiaserinnys/seosoyoung.git#subdirectory=src/seosoyoung/plugin_sdk"
+    "seosoyoung-plugin-sdk @ git+https://github.com/eiaserinnys/seosoyoung-slackbot.git#subdirectory=src/seosoyoung/plugin_sdk"
 ]
 ```
 
